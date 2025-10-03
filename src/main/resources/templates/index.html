@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Items</title>
+
+    <style>
+        body {
+            font-family:Arial, sans-serif;
+            background: #f5f7fa;
+            padding: 40px;
+        }
+        h1 {
+            text-align: center;
+            color: #222;
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+        .c {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .item {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .item img {
+            width: 35%;
+            height: auto;
+            object-fit: contain;
+            background: #f9f9f9;
+            padding: 10px;
+        }
+        .item-c {
+            padding: 20px;
+        }
+        .item span {
+            display: block;
+            margin: 8px 0;
+            font-size: 18px;
+            color: #444;
+        }
+        .item .price {
+            color: #147c3f;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #3498db;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<h1>Items</h1>
+
+<div class="c">
+    <div class="item" th:each="item : ${items}">
+        <img th:src="${item.imageUrl}">
+        <div class="item-c">
+            <span th:text="${item.name}">Item Name</span>
+            <span th:text="${item.description}">Description</span>
+            <span class="price" th:text="|${item.price}$|">0$</span>
+            <a href="#" class="btn">Details</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
